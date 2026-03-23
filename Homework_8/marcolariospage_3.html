@@ -1,0 +1,132 @@
+<html>
+    <head>
+        <title>Contact Us</title>
+        <style>
+            form {
+                background-color: orange;
+                padding: 15px;
+            }
+
+            .error-field {
+                border: 2px solid red;
+                background-color: #ffe6e6;
+            }
+
+            .error-message {
+                color: red;
+                font-weight: bold;
+                display: none;
+            }
+
+            #termsMessage {
+                color: red;
+                font-weight: bold;
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <form>
+            First Name: <input type="text" id="fName"><br>
+            <span class="error-message" id="fNameError">First Name is required.</span><br>
+
+            Last Name: <input type="text" id="lName"><br>
+            <span class="error-message" id="lNameError">Last Name is required.</span><br>
+
+            Email: <input type="text" id="Email"><br>
+            <span class="error-message" id="emailError">Email is required.</span><br>
+
+            Accept terms of agreement:
+            <button id="Yes" type="button" onclick="selectTerms('yes')">Yes</button>
+            <button id="No"  type="button" onclick="selectTerms('no')">No</button>
+            <br>
+            <span id="termsMessage">You must accept the Terms of Agreement.</span>
+            <br>
+
+            <button type="button" onclick="validateForm()">Submit</button>
+            <br><br>
+
+            <a href="marcolariospage_1.html">Link to page 1</a>
+            <br>
+            <a href="marcolariospage_2.html">Link to page 2</a>
+        </form>
+
+        <script>
+            var termsChoice = null;
+
+            function selectTerms(choice) {
+                termsChoice = choice;
+
+                if (choice === 'yes') {
+                    document.getElementById('Yes').style.backgroundColor = 'green';
+                    document.getElementById('Yes').style.color = 'white';
+                    document.getElementById('No').style.backgroundColor  = '';
+                    document.getElementById('No').style.color = '';
+                    document.getElementById('termsMessage').style.display = 'none';
+                } else {
+                    document.getElementById('No').style.backgroundColor  = 'red';
+                    document.getElementById('No').style.color = 'white';
+                    document.getElementById('Yes').style.backgroundColor = '';
+                    document.getElementById('Yes').style.color = '';
+                }
+            }
+
+            function validateForm() {
+                var isValid = true;
+                var firstErrorField = null;
+
+                // Reset all error states
+                document.getElementById('fName').classList.remove('error-field');
+                document.getElementById('lName').classList.remove('error-field');
+                document.getElementById('Email').classList.remove('error-field');
+                document.getElementById('fNameError').style.display  = 'none';
+                document.getElementById('lNameError').style.display  = 'none';
+                document.getElementById('emailError').style.display  = 'none';
+                document.getElementById('termsMessage').style.display = 'none';
+
+                // Validate First Name
+                var fName = document.getElementById('fName');
+                if (fName.value.trim() === '') {
+                    fName.classList.add('error-field');
+                    document.getElementById('fNameError').style.display = 'inline';
+                    firstErrorField = firstErrorField || fName;
+                    isValid = false;
+                }
+
+                // Validate Last Name
+                var lName = document.getElementById('lName');
+                if (lName.value.trim() === '') {
+                    lName.classList.add('error-field');
+                    document.getElementById('lNameError').style.display = 'inline';
+                    firstErrorField = firstErrorField || lName;
+                    isValid = false;
+                }
+
+                // Validate Email
+                var email = document.getElementById('Email');
+                if (email.value.trim() === '') {
+                    email.classList.add('error-field');
+                    document.getElementById('emailError').style.display = 'inline';
+                    firstErrorField = firstErrorField || email;
+                    isValid = false;
+                }
+
+                // Validate Terms
+                if (termsChoice === null || termsChoice === 'no') {
+                    document.getElementById('termsMessage').style.display = 'inline';
+                    isValid = false;
+                }
+
+                // Focus the first field that failed
+                if (firstErrorField) {
+                    firstErrorField.focus();
+                }
+
+                // If everything valid, go to next page
+                if (isValid) {
+                    window.location.href = 'marcolariospage_3.html';
+                }
+            }
+        </script>
+    </body>
+</html>
